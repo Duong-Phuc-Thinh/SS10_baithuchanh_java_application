@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm công việc</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        form {
+            max-width: 480px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        .error {
+            color: red;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        button, a {
+            display: inline-block;
+            margin-top: 20px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+<h1>Thêm công việc mới</h1>
+
+<form th:action="@{/tasks}" th:object="${taskItem}" method="post">
+    <label for="id">Mã công việc</label>
+    <input type="text" id="id" th:field="*{id}">
+
+    <label for="title">Tên công việc</label>
+    <input type="text" id="title" th:field="*{title}">
+    <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+
+    <label for="deadline">Hạn hoàn thành</label>
+    <input type="date" id="deadline" th:field="*{deadline}">
+    <div class="error" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></div>
+
+    <label for="priority">Mức độ ưu tiên</label>
+    <select id="priority" th:field="*{priority}">
+        <option value="">-- Chọn mức độ --</option>
+        <option th:each="p : ${priorities}" th:value="${p}" th:text="${p}"></option>
+    </select>
+    <div class="error" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></div>
+
+    <button type="submit">Lưu</button>
+    <a th:href="@{/tasks}">Quay lại danh sách</a>
+</form>
+</body>
+</html>
